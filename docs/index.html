@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Commission Verdict — Does the Agent Earn the Fee?</title>
+<meta name="description" content="Full-service vs discount vs sell-it-yourself, priced honestly: commission, price lift, days saved and carrying cost in one net number.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#160D0D">
+<style>
+:root{--bg:#160D0D;--surface:#221214;--text:#F3EDE2;--accent:#C19A4B;--accent2:#8A2E2E;--muted:#C9BBA6;--line:#4A2E2E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-size:.72rem;text-align:center}
+h1{font-size:2.4rem;text-align:center;margin:.2em 0 .1em;line-height:1.1}h2{color:var(--accent);border-bottom:3px double var(--accent);padding-bottom:6px}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:640px;margin:0 auto 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px double var(--accent);padding:18px;margin:16px 0;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.9rem}}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}label b{color:var(--text)}
+input,select{width:100%;padding:10px;background:#160D0D;border:1px solid var(--line);color:var(--text);font-size:1rem;border-radius:2px}
+button{background:var(--accent2);color:var(--accent);border:1px solid var(--accent);padding:11px 18px;font-family:inherit;font-weight:bold;cursor:pointer;letter-spacing:.05em;border-radius:2px}
+button.secondary{background:transparent;color:var(--text)}
+.seal{display:inline-block;border:3px double var(--accent);color:var(--accent);padding:10px 22px;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;border-radius:50%;transform:rotate(-3deg);background:#160D0D}
+.hero{font-size:2.2rem;color:var(--accent);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.bar{display:flex;height:22px;overflow:hidden;border:1px solid var(--line);margin:8px 0}.bar div{height:100%}
+.small{font-size:.85rem;color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.win{color:var(--accent);font-weight:bold}
+</style></head><body><div class="wrap">
+<p class="eyebrow">The Bull Brew · Daily Tool № 60</p>
+<h1>The Commission Verdict</h1>
+<p class="sub">A commission is not a cost. It is a bet — that the agent buys you a higher price and a faster sale worth more than the fee. This tool settles the bet in one net number, three ways.</p>
+
+<div class="card"><h2>Presets</h2><div class="row">
+<button class="secondary" onclick="preset('standard')">Standard Sale</button>
+<button class="secondary" onclick="preset('hot')">Hot Market</button>
+<button class="secondary" onclick="preset('slow')">Slow / Unique Home</button>
+<button class="secondary" onclick="preset('luxury')">Luxury Listing</button>
+</div></div>
+
+<div class="card"><h2>Your Sale</h2><div class="grid">
+<div><label><b>Expected sale price — no agent lift ($)</b></label><input id="price" type="number" value="450000"></div>
+<div><label><b>Carrying cost per day ($)</b> mortgage, tax, insurance, upkeep</label><input id="carry" type="number" value="65"></div>
+<div><label><b>Days on market — sell it yourself</b></label><input id="baseDays" type="number" value="75"></div>
+<div><label><b>Your time value — DIY hours × your rate ($)</b></label><input id="diyTime" type="number" value="1200"></div>
+</div></div>
+
+<div class="card"><h2>The Three Roads</h2><div class="grid">
+<div><label><b>Full service — commission %</b></label><input id="fullPct" type="number" step="0.1" value="5.5"></div>
+<div><label><b>Full service — price lift %</b> pricing, photos, reach</label><input id="fullLift" type="number" step="0.1" value="3"></div>
+<div><label><b>Full service — days saved vs DIY</b></label><input id="fullDays" type="number" value="30"></div>
+<div><label><b>Discount broker — commission %</b></label><input id="discPct" type="number" step="0.1" value="3.5"></div>
+<div><label><b>Discount — price lift %</b></label><input id="discLift" type="number" step="0.1" value="1.5"></div>
+<div><label><b>Discount — days saved vs DIY</b></label><input id="discDays" type="number" value="15"></div>
+<div><label><b>DIY / FSBO — out-of-pocket costs ($)</b> MLS, photos, legal</label><input id="fsboCost" type="number" value="1800"></div>
+<div><label><b>Buyer-agent fee you'd still offer on DIY %</b></label><input id="fsboBuyerPct" type="number" step="0.1" value="2.5"></div>
+</div>
+<p class="small">Honest rule: never compare commission alone. A 5.5% agent who lifts price 3% and saves 30 days of carrying can be cheaper than free. A 5.5% agent who does neither is the most expensive option on the page.</p>
+<div class="row"><button onclick="calc()">Render the Verdict</button><button class="secondary" onclick="saveCase()">Save Case</button><button class="secondary" onclick="copySummary()">Copy Summary</button></div>
+</div>
+
+<div class="card" id="out" style="display:none">
+<div style="text-align:center"><span class="seal" id="seal">—</span></div>
+<p style="text-align:center">Best road nets <span class="hero" id="bestNet">—</span></p>
+<p id="verdictText" style="text-align:center;max-width:640px;margin:0 auto"></p>
+<h2>The Ledger</h2><div id="ledger"></div>
+<h2>Money Anatomy — Best Road</h2><div class="bar" id="bar"></div><p class="small" id="barText"></p>
+<h2>What the Full-Service Agent Must Prove</h2><p id="breakeven"></p>
+<h2>Sensitivity — Full-Service Price Lift</h2><div id="sens"></div>
+</div>
+
+<div class="card"><h2>Saved Cases</h2><div id="saved" class="small">None yet.</div></div>
+
+<div class="card"><h2>The Method</h2>
+<p>Each road is priced the same way: <b>sale price with that road's lift − commission − carrying cost for its days on market − out-of-pocket and time costs = net</b>. DIY is not free: it carries a buyer-agent fee if you offer one, your listing costs, and your own hours at your own rate. The break-even lift is solved exactly — the price lift at which full service ties the best alternative. If your agent cannot plausibly deliver it, negotiate the fee or change roads. Polite version for the negotiation: “Show me the lift, and the fee defends itself.”</p>
+<p class="small">Estimates only, not legal or brokerage advice. Commission rates are always negotiable. Figures stay in your browser.</p></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);const fmt=n=>'$'+Math.round(n).toLocaleString();
+function vals(){return{price:+$('price').value||0,carry:+$('carry').value||0,baseDays:+$('baseDays').value||0,diyTime:+$('diyTime').value||0,fullPct:+$('fullPct').value||0,fullLift:+$('fullLift').value||0,fullDays:+$('fullDays').value||0,discPct:+$('discPct').value||0,discLift:+$('discLift').value||0,discDays:+$('discDays').value||0,fsboCost:+$('fsboCost').value||0,fsboBuyerPct:+$('fsboBuyerPct').value||0}}
+function roads(v){
+ const mk=(lift,pct,days,extra)=>{const sp=v.price*(1+lift/100);const comm=sp*pct/100;const car=Math.max(0,days)*v.carry;return{sp,comm,car,extra,days,net:sp-comm-car-extra}};
+ return{full:mk(v.fullLift,v.fullPct,v.baseDays-v.fullDays,0),disc:mk(v.discLift,v.discPct,v.baseDays-v.discDays,0),diy:mk(0,v.fsboBuyerPct,v.baseDays,v.fsboCost+v.diyTime)}}
+let last=null;
+function calc(){const v=vals(),r=roads(v);const arr=[['Full Service',r.full],['Discount Broker',r.disc],['Sell It Yourself',r.diy]].sort((a,b)=>b[1].net-a[1].net);
+ const best=arr[0],second=arr[1],gap=best[1].net-second[1].net;let seal,txt;
+ if(gap<1500){seal='Close Call';txt='The roads finish within '+fmt(gap)+' of each other. At that margin, choose on trust and workload — not on a spreadsheet.'}
+ else if(best[0]==='Full Service'){seal='Full Service Earns It';txt='The lift and the speed pay the fee and leave '+fmt(gap)+' more than the next road. Let them work — and hold them to the lift.'}
+ else if(best[0]==='Discount Broker'){seal='Go Discount';txt='The middle road wins by '+fmt(gap)+'. You keep most of the exposure, skip most of the fee. Full service did not prove its premium here.'}
+ else{seal='Sell It Yourself';txt='DIY wins by '+fmt(gap)+' — even after pricing your own time honestly. In this market, the fee buys nothing the house does not already have.'}
+ $('seal').textContent=seal;$('bestNet').textContent=fmt(best[1].net);$('verdictText').textContent=txt;
+ $('ledger').innerHTML='<table><tr><th>Road</th><th>Sale price</th><th>Commission</th><th>Carrying</th><th>Other costs</th><th>Net</th></tr>'+arr.map((x,i)=>'<tr class="'+(i===0?'win':'')+'"><td>'+x[0]+'</td><td>'+fmt(x[1].sp)+'</td><td>'+fmt(x[1].comm)+'</td><td>'+fmt(x[1].car)+' ('+x[1].days+'d)</td><td>'+fmt(x[1].extra)+'</td><td>'+fmt(x[1].net)+'</td></tr>').join('')+'</table>';
+ const b=best[1],tot=b.sp||1;$('bar').innerHTML='<div style="width:'+(b.net/tot*100)+'%;background:#8A2E2E"></div><div style="width:'+(b.comm/tot*100)+'%;background:#C19A4B"></div><div style="width:'+((b.car+b.extra)/tot*100)+'%;background:#5A3A3A"></div>';
+ $('barText').textContent='Net '+fmt(b.net)+' · Commission '+fmt(b.comm)+' · Carrying + other '+fmt(b.car+b.extra)+' — of a '+fmt(b.sp)+' sale.';
+ // break-even lift for full service vs best alternative
+ const altNet=Math.max(r.disc.net,r.diy.net);let lo=-5,hi=30;for(let i=0;i<60;i++){const mid=(lo+hi)/2;const t=roads({...v,fullLift:mid}).full.net;if(t<altNet)lo=mid;else hi=mid}
+ $('breakeven').innerHTML='Full service must deliver a price lift of at least <b>'+hi.toFixed(2)+'%</b> (about '+fmt(v.price*hi/100)+') to tie the best alternative. You assumed '+v.fullLift+'%. '+(v.fullLift>=hi?'Your assumption clears the bar — the fee is defensible on these numbers.':'Your assumption falls short — negotiate the fee down, or ask what specifically earns the missing lift.');
+ let s='<table><tr><th>Full-service lift</th><th>Full net</th><th>vs best alternative</th></tr>';[0,1,2,3,4,5].forEach(L=>{const n=roads({...v,fullLift:L}).full.net;s+='<tr><td>'+L+'%</td><td>'+fmt(n)+'</td><td>'+fmt(n-altNet)+'</td></tr>'});$('sens').innerHTML=s+'</table>';
+ last={v,seal,best:best[0],net:best[1].net,gap};$('out').style.display='block'}
+function preset(k){const P={standard:[450000,65,75,1200,5.5,3,30,3.5,1.5,15,1800,2.5],hot:[450000,65,35,1200,5.5,1,10,3.5,0.5,5,1800,2.5],slow:[450000,65,120,2000,5.5,4.5,45,3.5,2,20,1800,2.5],luxury:[1200000,210,110,3000,5,4,40,3,1.5,18,4500,2.5]}[k];const ids=['price','carry','baseDays','diyTime','fullPct','fullLift','fullDays','discPct','discLift','discDays','fsboCost','fsboBuyerPct'];ids.forEach((id,i)=>$(id).value=P[i]);calc()}
+function saveCase(){if(!last)calc();const a=JSON.parse(localStorage.getItem('commCases')||'[]');a.push({...last,when:new Date().toLocaleDateString()});localStorage.setItem('commCases',JSON.stringify(a));renderSaved()}
+function renderSaved(){const a=JSON.parse(localStorage.getItem('commCases')||'[]');$('saved').innerHTML=a.length?a.map((c,i)=>c.when+' — '+c.seal+': '+c.best+' nets '+fmt(c.net)+' on a '+fmt(c.v.price)+' sale. <button class="secondary" onclick="delCase('+i+')">Delete</button>').join('<br>'):'None yet.'}
+function delCase(i){const a=JSON.parse(localStorage.getItem('commCases')||'[]');a.splice(i,1);localStorage.setItem('commCases',JSON.stringify(a));renderSaved()}
+function copySummary(){if(!last)calc();navigator.clipboard.writeText('Commission Verdict: '+last.seal+' — '+last.best+' nets '+fmt(last.net)+', ahead by '+fmt(last.gap)+', on a '+fmt(last.v.price)+' sale (full '+last.v.fullPct+'% / discount '+last.v.discPct+'% / DIY buyer fee '+last.v.fsboBuyerPct+'%).')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');renderSaved();calc();
+</script></body></html>
